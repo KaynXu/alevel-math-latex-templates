@@ -1,0 +1,131 @@
+\begin{chapteropener}{Quadratics}
+  \begin{chapterobjectives}
+    \item solve quadratic equations by factorisation;
+    \item complete the square and identify a turning point;
+    \item use the discriminant to determine the number of real roots;
+    \item connect algebraic solutions with intersections of graphs.
+  \end{chapterobjectives}
+\end{chapteropener}
+
+\section{Solving quadratic equations by factorisation}
+
+A quadratic equation can be written in the form
+\[
+  ax^2+bx+c=0,
+  \qquad a\ne 0.
+\]
+If the quadratic expression factors, the equation can be solved using the
+zero-product property.
+
+\subsection{The zero-product property}
+
+If \(pq=0\), then at least one of \(p\) and \(q\) must be zero. Therefore,
+once a quadratic has been factorised, each factor can be considered
+separately.
+
+\begin{explore}[Testing a conjecture]
+For each statement, decide whether it is always true, sometimes true or
+never true. Give examples or counterexamples to justify your decisions.
+
+\begin{enumerate}
+  \item The product of two linear expressions is a quadratic expression.
+  \item Every quadratic expression can be factorised over the integers.
+  \item If \(pq=0\), then \(p=0\) or \(q=0\).
+\end{enumerate}
+\end{explore}
+
+\begin{example}[Solving by factorisation]
+Solve
+\[
+  6x^2+5x-4=0.
+\]
+
+\begin{solution}
+Factorise the quadratic expression:
+\[
+  6x^2+5x-4
+  = 6x^2+8x-3x-4
+  = (3x+4)(2x-1).
+\]
+Hence,
+\[
+  (3x+4)(2x-1)=0.
+\]
+Therefore,
+\[
+  3x+4=0
+  \qquad\text{or}\qquad
+  2x-1=0.
+\]
+
+\finalanswer{\(x=-\dfrac{4}{3}\) or \(x=\dfrac{1}{2}\).}
+\end{solution}
+\end{example}
+
+The factorisation method is usually the quickest method when integer or
+rational factors are visible. If they are not, completing the square or the
+quadratic formula may be more efficient.
+
+\begin{exercise}
+Solve each equation.
+
+\begin{enumerate}
+  \item \(x^2+7x+12=0\).
+  \item \(2x^2-7x+3=0\).
+  \item \(3x^2+x-10=0\).
+  \item \(4x^2-25=0\).
+\end{enumerate}
+\end{exercise}
+
+\section{Completing the square}
+
+Completing the square rewrites a quadratic expression in a form that makes
+its turning point visible:
+\[
+  x^2+bx+c
+  =
+  \left(x+\frac{b}{2}\right)^2
+  +c-\frac{b^2}{4}.
+\]
+
+\subsection{Completed-square form}
+
+The expression
+\[
+  a(x-h)^2+k
+\]
+has a turning point at \((h,k)\). The sign of \(a\) determines whether this
+point is a minimum or a maximum.
+
+\begin{example}[Finding a minimum value]
+Write \(2x^2-12x+11\) in completed-square form and hence find its minimum
+value.
+
+\begin{solution}
+Factor out \(2\) from the terms involving \(x\):
+\[
+  2x^2-12x+11
+  =
+  2(x^2-6x)+11.
+\]
+Now complete the square:
+\[
+  2(x^2-6x)+11
+  =
+  2\bigl((x-3)^2-9\bigr)+11
+  =
+  2(x-3)^2-7.
+\]
+Since \(2(x-3)^2\geq 0\), the smallest possible value occurs when \(x=3\).
+
+\finalanswer{The minimum value is \(-7\).}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\begin{enumerate}
+  \item Write \(x^2+8x+3\) in completed-square form.
+  \item Write \(3x^2-18x+20\) in completed-square form.
+  \item Find the maximum value of \(-2x^2+12x-5\).
+\end{enumerate}
+\end{exercise}

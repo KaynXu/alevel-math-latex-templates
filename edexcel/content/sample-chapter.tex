@@ -1,0 +1,129 @@
+% Optional: \chapterimage{assets/chapter-01.jpg}
+\chapter{Quadratics}
+
+\lesson{Solving quadratic equations by factorisation}
+
+A quadratic equation can be written in the form
+\[
+  ax^2+bx+c=0,
+  \qquad a\ne 0.
+\]
+If the quadratic expression factors, the equation can be solved using the
+zero-product property.
+
+\subsection{The zero-product property}
+
+If \(pq=0\), then at least one of \(p\) and \(q\) must be zero. Therefore,
+once a quadratic has been factorised, each factor can be considered
+separately.
+
+\begin{example}
+Solve
+\[
+  6x^2+5x-4=0.
+\]
+
+\begin{annotatedsolution}
+  \annotationrow{
+    \(\displaystyle
+      6x^2+5x-4
+      =6x^2+8x-3x-4
+    \)
+  }{
+    Split the middle term using \(8x-3x=5x\).
+  }
+  \annotationrow{
+    \(\displaystyle
+      6x^2+8x-3x-4=(3x+4)(2x-1)
+    \)
+  }{
+    Factorise by grouping.
+  }
+  \annotationrow{
+    \(\displaystyle
+      (3x+4)(2x-1)=0
+    \)
+  }{
+    Apply the zero-product property.
+  }
+  \annotationrow{
+    \(\displaystyle
+      x=-\frac{4}{3}
+      \quad\text{or}\quad
+      x=\frac{1}{2}
+    \)
+  }{
+    Solve each linear equation.
+  }
+\end{annotatedsolution}
+\end{example}
+
+The factorisation method is usually the quickest method when integer or
+rational factors are visible. If they are not, completing the square or the
+quadratic formula may be more efficient.
+
+\begin{exercise}
+Solve each equation.
+
+\begin{tasks}[label=\textbf{\alph*},label-width=1.5em](3)
+  \task \(x^2+7x+12=0\).
+  \task \(2x^2-7x+3=0\).
+  \task \(3x^2+x-10=0\).
+  \task \(4x^2-25=0\).
+  \task \(x^2-9x+20=0\).
+  \task \(6x^2+x-2=0\).
+\end{tasks}
+\end{exercise}
+
+\lesson{Completing the square}
+
+Completing the square rewrites a quadratic expression in a form that makes
+its turning point visible:
+\[
+  x^2+bx+c
+  =
+  \left(x+\frac{b}{2}\right)^2
+  +c-\frac{b^2}{4}.
+\]
+
+\subsection{Completed-square form}
+
+The expression
+\[
+  a(x-h)^2+k
+\]
+has a turning point at \((h,k)\). The sign of \(a\) determines whether this
+point is a minimum or a maximum.
+
+\begin{example}
+Write \(2x^2-12x+11\) in completed-square form and hence find its minimum
+value.
+
+\begin{solution}
+Factor out \(2\) from the terms involving \(x\):
+\[
+  2x^2-12x+11
+  =
+  2(x^2-6x)+11.
+\]
+Now complete the square:
+\[
+  2(x^2-6x)+11
+  =
+  2\bigl((x-3)^2-9\bigr)+11
+  =
+  2(x-3)^2-7.
+\]
+Since \(2(x-3)^2\geq 0\), the smallest possible value occurs when \(x=3\).
+
+\finalanswer{The minimum value is \(-7\).}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\begin{tasks}[label=\textbf{\alph*},label-width=1.5em](1)
+  \task Write \(x^2+8x+3\) in completed-square form.
+  \task Write \(3x^2-18x+20\) in completed-square form.
+  \task Find the maximum value of \(-2x^2+12x-5\).
+\end{tasks}
+\end{exercise}
