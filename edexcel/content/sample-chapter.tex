@@ -1,7 +1,9 @@
 % Optional: \chapterimage{assets/chapter-01.jpg}
-\chapter{Quadratics}
+\chapter{Quadratics 二次函数}
 
-\lesson{Solving quadratic equations by factorisation}
+\textbf{Exam Lens 考试视角.} Quadratics 不只考解方程. 配方, 判别式和交点结构会继续出现在图像, 切线与参数题中, 因此每一步都应保留代数依据.
+
+\lesson{Solving Quadratic Equations by Factorisation 因式分解法解二次方程}
 
 A quadratic equation can be written in the form
 \[
@@ -11,7 +13,7 @@ A quadratic equation can be written in the form
 If the quadratic expression factors, the equation can be solved using the
 zero-product property.
 
-\subsection{The zero-product property}
+\subsection{The Zero-product Property 零乘积性质}
 
 If \(pq=0\), then at least one of \(p\) and \(q\) must be zero. Therefore,
 once a quadratic has been factorised, each factor can be considered
@@ -75,7 +77,7 @@ Solve each equation.
 \end{tasks}
 \end{exercise}
 
-\lesson{Completing the square}
+\lesson{Completing the Square 配方法}
 
 Completing the square rewrites a quadratic expression in a form that makes
 its turning point visible:
@@ -86,7 +88,7 @@ its turning point visible:
   +c-\frac{b^2}{4}.
 \]
 
-\subsection{Completed-square form}
+\subsection{Completed-square Form 配方形式}
 
 The expression
 \[
@@ -127,3 +129,41 @@ Since \(2(x-3)^2\geq 0\), the smallest possible value occurs when \(x=3\).
   \task Find the maximum value of \(-2x^2+12x-5\).
 \end{tasks}
 \end{exercise}
+
+\section{Past Paper Types 真题题型}
+
+% Template example only; no past-paper source.
+\begin{pastpaper}[Template demonstration | Discriminant range]
+The equation
+\[
+  x^2+2(k-1)x+k+3=0
+\]
+has no real roots. Find the range of possible values of \(k\), giving exact
+values.
+
+\readingcue{把 no real roots 翻译为判别式严格小于 \(0\), 再解关于 \(k\) 的二次不等式.}
+\markallocation{5}
+
+\begin{solution}
+For no real roots, the discriminant must satisfy
+\[
+  \begin{aligned}
+    \Delta
+    &=[2(k-1)]^2-4(k+3)<0,\\
+    k^2-3k-2&<0.
+  \end{aligned}
+\]
+The boundary values are
+\[
+  k=\frac{3\pm\sqrt{17}}{2}.
+\]
+Since the coefficient of \(k^2\) is positive, the quadratic is negative
+between its roots.
+
+\finalanswer{
+  \(\displaystyle
+    \frac{3-\sqrt{17}}{2}<k<\frac{3+\sqrt{17}}{2}
+  \).
+}
+\end{solution}
+\end{pastpaper}

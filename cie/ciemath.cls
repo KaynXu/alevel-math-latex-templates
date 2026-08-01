@@ -128,6 +128,30 @@
 
 \newcommand{\ciemath@subtitle}{}
 \newcommand{\ciemath@runningtitle}{}
+\newcommand{\chapterobjectiveslabel}{In this chapter you will learn how to:}
+\newcommand{\workedexamplelabel}{WORKED EXAMPLE}
+\newcommand{\solutionlabel}{Answer}
+\newcommand{\finalanswerlabel}{Answer:}
+\newcommand{\explorelabel}{EXPLORE}
+\newcommand{\exerciselabel}{EXERCISE}
+\newcommand{\exampatternlabel}{EXAM PATTERN}
+\newcommand{\pastpaperlabel}{PAST PAPER}
+\newcommand{\markslabel}{marks}
+\newcommand{\ciemath@solutionbreak}{}
+\newcommand{\ciemath@exerciseenumerates}{
+  \setlist[enumerate,1]{
+    label=\arabic*,
+    ref=\arabic*,
+    font=\bfseries,
+    leftmargin=2.2em
+  }
+  \setlist[enumerate,2]{
+    label=\alph*,
+    ref=\theenumi\alph*,
+    font=\bfseries,
+    leftmargin=2.0em
+  }
+}
 
 \newcommand{\subtitle}[1]{\gdef\ciemath@subtitle{#1}}
 \newcommand{\runningtitle}[1]{\gdef\ciemath@runningtitle{#1}}
@@ -249,6 +273,8 @@
       \color{CIESectionTeal}\contentsname\par}
     \vspace{1.05em}
     \setlength{\parskip}{0pt}
+    \renewcommand{\@pnumwidth}{2em}
+    \renewcommand{\@tocrmarg}{2.7em}
     \@starttoc{toc}
     \clearpage
   \endgroup
@@ -352,7 +378,13 @@
   \addcontentsline{toc}{revision}{#1}
 }
 
-\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter: #1}{}}
+\renewcommand{\chaptermark}[1]{
+  \if@mainmatter
+    \markboth{Chapter \thechapter: #1}{}
+  \else
+    \markboth{#1}{}
+  \fi
+}
 \renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
 
 \newif\ifciemath@chapteropeneractive
@@ -400,7 +432,9 @@
 \newcommand{\ciemath@sectionformat}[1]{
   \noindent
   {\sffamily\bfseries\fontsize{12}{14.5}\selectfont
-    \color{CIESectionTeal}\thesection\space #1\par}
+    \color{CIESectionTeal}
+    \if@mainmatter\thesection\space\fi
+    #1\par}
 }
 
 \titleformat{\section}[block]
@@ -421,6 +455,7 @@
 \newcommand{\ciemath@chapteropenerimagescale}{1}
 \newcommand{\ciemath@chapteropenerimagexshift}{0cm}
 \newcommand{\ciemath@chapteropenerimageyshift}{0cm}
+\newcommand{\ciemath@chapteropenersymbol}{x^2}
 \newsavebox{\ciemath@chapteropenerbodybox}
 
 \pgfkeys{
@@ -429,7 +464,8 @@
   image/.store in=\ciemath@chapteropenerimage,
   image scale/.store in=\ciemath@chapteropenerimagescale,
   image xshift/.store in=\ciemath@chapteropenerimagexshift,
-  image yshift/.store in=\ciemath@chapteropenerimageyshift
+  image yshift/.store in=\ciemath@chapteropenerimageyshift,
+  symbol/.store in=\ciemath@chapteropenersymbol
 }
 
 \newcommand{\ciemath@chapteropenerdefaultbackground}{
@@ -479,7 +515,8 @@
     text=white,
     opacity=0.055,
     font=\sffamily\bfseries\fontsize{132}{132}\selectfont
-  ] at ([yshift=3.1cm]current page.center) {\(x^2\)};
+  ] at ([yshift=3.1cm]current page.center)
+    {\(\ciemath@chapteropenersymbol\)};
 }
 
 \newcommand{\ciemath@chapteropenerbackground}{
@@ -525,6 +562,7 @@
   \def\ciemath@chapteropenerimagescale{1}
   \def\ciemath@chapteropenerimagexshift{0cm}
   \def\ciemath@chapteropenerimageyshift{0cm}
+  \def\ciemath@chapteropenersymbol{x^2}
   \pgfkeys{/ciemath/chapteropener,#1}
   \ciemath@chapteropeneractivetrue
   \chapter{#2}
@@ -582,7 +620,7 @@
       inner sep=0pt,
       font=\sffamily\bfseries
     ] at ([xshift=-0.625cm,yshift=-15.085cm]current page.north east)
-      {\thechapter};
+      {\thepage};
 
     \node[
       anchor=north west,
@@ -625,7 +663,7 @@
   \par
   \noindent
   {\sffamily\bfseries\color{CIEHeaderInk}
-    In this chapter you will learn how to:
+    \chapterobjectiveslabel
   }
   \begin{itemize}[
     label=\textcolor{CIEHeaderTeal}{\rule{0.52em}{0.52em}},
@@ -646,12 +684,17 @@
 \NewDocumentEnvironment{example}{O{}}{
   \Needspace{8\baselineskip}
   \refstepcounter{example}
+  \def\ciemath@solutionbreak{\tcblower}
   \begin{tcolorbox}[
     enhanced,
     breakable,
     sharp corners,
     colback=white,
     colframe=CIETeal,
+    colupper=CIEInk,
+    collower=CIETeal,
+    segmentation hidden,
+    middle=0pt,
     boxrule=0.9pt,
     left=10pt,
     right=10pt,
@@ -659,7 +702,7 @@
     bottom=10pt,
     before skip=1.45\baselineskip,
     after skip=1.0\baselineskip,
-    title={WORKED EXAMPLE \theexample},
+    title={\workedexamplelabel\ \theexample},
     fonttitle=\sffamily\bfseries\large,
     coltitle=white,
     attach boxed title to top left,
@@ -684,12 +727,13 @@
 }
 
 \ifciemath@answers
+  \BeforeBeginEnvironment{solution}{\ciemath@solutionbreak}
   \NewDocumentEnvironment{solution}{}{
     \par
     \vspace{0.7em}
     \begingroup
     \noindent
-    {\sffamily\bfseries\color{CIEInk}Answer}
+    {\sffamily\bfseries\color{CIEInk}\solutionlabel}
     \par
     \smallskip
     \noindent
@@ -707,7 +751,7 @@
   \par
   \smallskip
   \noindent
-  {\sffamily\bfseries\color{CIEDarkTeal}Answer:\quad}
+  {\sffamily\bfseries\color{CIEDarkTeal}\finalanswerlabel\quad}
   #1
   \par
 }
@@ -718,12 +762,17 @@
 \NewDocumentEnvironment{explore}{O{}}{
   \Needspace{8\baselineskip}
   \refstepcounter{explore}
+  \def\ciemath@solutionbreak{\tcblower}
   \begin{tcolorbox}[
     enhanced,
     breakable,
     sharp corners,
     colback=white,
     colframe=CIEExploreGreen,
+    colupper=CIEInk,
+    collower=CIETeal,
+    segmentation hidden,
+    middle=0pt,
     boxrule=0.9pt,
     left=10pt,
     right=10pt,
@@ -731,7 +780,7 @@
     bottom=10pt,
     before skip=1.45\baselineskip,
     after skip=1.0\baselineskip,
-    title={EXPLORE \theexplore},
+    title={\explorelabel\ \theexplore},
     fonttitle=\sffamily\bfseries\large,
     coltitle=white,
     attach boxed title to top left,
@@ -761,12 +810,18 @@
 \NewDocumentEnvironment{exercise}{O{}}{
   \Needspace{8\baselineskip}
   \refstepcounter{exercise}
+  \def\ciemath@solutionbreak{\tcblower}
   \begin{tcolorbox}[
     enhanced,
     breakable,
     sharp corners,
     frame hidden,
     colback=white,
+    colupper=CIEInk,
+    collower=CIETeal,
+    segmentation hidden,
+    middle=0pt,
+    before lower={\ciemath@exerciseenumerates},
     boxrule=0pt,
     boxsep=0pt,
     left=0pt,
@@ -776,7 +831,7 @@
     before skip=1.45\baselineskip,
     after skip=1.0\baselineskip,
     borderline north={0.7pt}{0pt}{CIEExerciseOrange},
-    title={EXERCISE \theexercise},
+    title={\exerciselabel\ \theexercise},
     fonttitle=\sffamily\bfseries,
     coltitle=white,
     attach boxed title to top left,
@@ -792,18 +847,7 @@
       bottom=4pt
     }
   ]
-  \setlist[enumerate,1]{
-    label=\arabic*,
-    ref=\arabic*,
-    font=\bfseries,
-    leftmargin=2.2em
-  }
-  \setlist[enumerate,2]{
-    label=\alph*,
-    ref=\theenumi\alph*,
-    font=\bfseries,
-    leftmargin=2.0em
-  }
+  \ciemath@exerciseenumerates
   \ifstrempty{#1}{}{
     {\sffamily\bfseries\color{CIEInk}#1\par}
     \smallskip
@@ -811,6 +855,144 @@
   \ignorespaces
 }{
   \end{tcolorbox}
+}
+
+\newcounter{exampattern}[chapter]
+\renewcommand{\theexampattern}{\thechapter.\arabic{exampattern}}
+
+\NewDocumentEnvironment{exampattern}{O{}}{
+  \Needspace{7\baselineskip}
+  \refstepcounter{exampattern}
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    sharp corners,
+    frame hidden,
+    colback=CIEPaleTeal!42!white,
+    boxrule=0pt,
+    left=11pt,
+    right=11pt,
+    top=9pt,
+    bottom=9pt,
+    before skip=1.15\baselineskip,
+    after skip=0.9\baselineskip,
+    borderline west={2.2pt}{0pt}{CIETeal}
+  ]
+  \noindent
+  {\sffamily\bfseries\color{CIEDarkTeal}
+    \exampatternlabel\ \theexampattern}
+  \ifstrempty{#1}{}{
+    \par
+    \smallskip
+    {\sffamily\bfseries\color{CIEInk}#1}
+  }
+  \par
+  \smallskip
+  \ignorespaces
+}{
+  \end{tcolorbox}
+}
+
+\newcounter{pastpaper}[chapter]
+\renewcommand{\thepastpaper}{\thechapter.\arabic{pastpaper}}
+
+\NewDocumentEnvironment{pastpaper}{O{} m m}{
+  \Needspace{9\baselineskip}
+  \refstepcounter{pastpaper}
+  \def\ciemath@solutionbreak{\tcblower}
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    sharp corners,
+    colback=white,
+    colframe=CIEHeaderInk,
+    colupper=CIEInk,
+    collower=CIETeal,
+    segmentation hidden,
+    middle=0pt,
+    boxrule=0.65pt,
+    left=11pt,
+    right=11pt,
+    top=12pt,
+    bottom=10pt,
+    before skip=1.4\baselineskip,
+    after skip=1.0\baselineskip,
+    borderline north={2.2pt}{0pt}{CIEOrange},
+    title={\pastpaperlabel\ \thepastpaper},
+    fonttitle=\sffamily\bfseries,
+    coltitle=white,
+    colbacktitle=CIEHeaderInk,
+    colframe=CIEHeaderInk,
+    titlerule=0pt
+  ]
+  \noindent
+  \begin{minipage}[t]{0.72\linewidth}
+    {\sffamily\bfseries\color{CIEDarkTeal}#2}
+    \ifstrempty{#1}{}{
+      \par
+      \smallskip
+      {\sffamily\bfseries\color{CIEInk}#1}
+    }
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.23\linewidth}
+    \raggedleft
+    \colorbox{CIEPaleOrange}{
+      \strut\hspace{0.45em}
+      {\sffamily\bfseries\color{CIEInk}#3 \markslabel}
+      \hspace{0.45em}
+    }
+  \end{minipage}
+  \par
+  \medskip
+  \ignorespaces
+}{
+  \end{tcolorbox}
+}
+
+\newcommand{\ciemath@pastpaperitemlabel}[2]{
+  \llap{
+    \begin{minipage}[b]{4.0em}
+      \centering
+      {\sffamily\fontsize{6.3}{7.2}\selectfont
+        \color{CIEInk!76}#1\par}
+      \vspace{0.12em}
+      {\rmfamily\bfseries\fontsize{14}{15.5}\selectfont
+        \color{CIEInk}#2\par}
+    \end{minipage}
+    \hspace{0.9em}
+  }
+}
+
+\NewDocumentEnvironment{pastpapers}{}{
+  \par
+  \addvspace{0.6\baselineskip}
+  \begingroup
+  \setlength{\parindent}{0pt}
+}{
+  \par
+  \endgroup
+  \addvspace{0.35\baselineskip}
+}
+
+\NewDocumentEnvironment{pastpaperitem}{m m}{
+  \Needspace{5\baselineskip}
+  \refstepcounter{pastpaper}
+  \par
+  \addvspace{1.1\baselineskip}
+  \begingroup
+  \def\ciemath@solutionbreak{}
+  \setlength{\parindent}{0pt}
+  \noindent
+  \ciemath@pastpaperitemlabel{#1}{#2}
+  \strut
+  \par
+  \vspace{-\baselineskip}
+  \ignorespaces
+}{
+  \par
+  \endgroup
+  \addvspace{0.55\baselineskip}
 }
 
 \endinput

@@ -248,7 +248,7 @@
   \label{edexcel-course-structure}
   \pdfbookmark[0]{Course Structure}{edexcel-course-structure-bookmark}
   \thispagestyle{empty}
-  \edexcelmath@contentstitle{Course Structure}
+  \edexcelmath@contentstitle{Course Structure 课程结构}
   \begingroup
     \def\contentsline##1##2##3##4{
       \ifstrequal{##1}{chapter}{
@@ -522,7 +522,7 @@
   \refstepcounter{example}
   \par
   \addvspace{1.2\baselineskip}
-  \edexcelmath@capsuleheading{Example}{\theexample}
+  \edexcelmath@capsuleheading{Example 例题}{\theexample}
   \par
   \vspace{0.6em}
   \noindent
@@ -568,7 +568,7 @@
   \par
   \vspace{0.55em}
   \noindent
-  {\sffamily\bfseries\color{EdexcelBlue}Solution}
+  {\sffamily\bfseries\color{EdexcelBlue}Solution 解答}
   \par
   \smallskip
   \noindent
@@ -701,7 +701,7 @@
   \par
   \smallskip
   \noindent
-  {\sffamily\bfseries\color{EdexcelNavy}Answer:\quad}
+  {\sffamily\bfseries\color{EdexcelNavy}Answer 答案:\quad}
   #1
   \par
 }
@@ -714,7 +714,7 @@
   \refstepcounter{exercise}
   \par
   \addvspace{1.4\baselineskip}
-  \edexcelmath@capsuleheading{Exercise}{\theexercise}
+  \edexcelmath@capsuleheading{Exercise 练习}{\theexercise}
   \par
   \vspace{0.7em}
   \noindent
@@ -722,6 +722,82 @@
 }{
   \par
   \addvspace{1.0\baselineskip}
+}
+
+\newcounter{pastpaper}[chapter]
+\renewcommand{\thepastpaper}{\arabic{pastpaper}}
+
+% A deliberately light-weight exam-question treatment. The body is not
+% boxed, so long questions and their solutions can break across pages.
+\NewDocumentEnvironment{pastpaper}{O{}}{
+  \Needspace{8\baselineskip}
+  \refstepcounter{pastpaper}
+  \par
+  \addvspace{1.5\baselineskip}
+  \noindent
+  \begin{minipage}[b]{0.37\linewidth}
+    \begin{tikzpicture}[baseline=(pastpapertitle.base)]
+      \node[
+        anchor=base west,
+        fill=EdexcelNavy,
+        text=white,
+        rounded corners=1.4mm,
+        outer sep=0pt,
+        inner xsep=3.5mm,
+        inner ysep=1.8mm,
+        font=\sffamily\ebseries\fontsize{13.5}{15}\selectfont
+      ] (pastpapertitle) at (0,0) {
+        Past Paper \thepastpaper\enspace 真题 \thepastpaper
+      };
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.60\linewidth}
+    \raggedleft
+    {\sffamily\small\color{EdexcelNavy}#1\par}
+  \end{minipage}
+  \par
+  \vspace{0.15em}
+  \noindent
+  {\color{EdexcelBlue}\rule{\linewidth}{0.7pt}}
+  \par
+  \vspace{0.6em}
+  \noindent
+  \ignorespaces
+}{
+  \par
+  \addvspace{1.1\baselineskip}
+}
+
+\NewDocumentCommand{\readingcue}{m}{
+  \Needspace{5\baselineskip}
+  \par
+  \smallskip
+  \noindent
+  \begin{tikzpicture}
+    \node[
+      anchor=north west,
+      fill=EdexcelBluePale,
+      text=EdexcelInk,
+      text width=\dimexpr\linewidth-8mm\relax,
+      inner xsep=3mm,
+      inner ysep=2mm,
+      font=\sffamily\small
+    ] at (0,0) {
+      \textbf{Reading Cue 审题提示:}\enspace #1
+    };
+  \end{tikzpicture}
+  \par
+  \smallskip
+}
+
+\NewDocumentCommand{\markallocation}{m}{
+  \par
+  \nobreak
+  \hfill
+  {\sffamily\bfseries\color{EdexcelNavy}
+    (#1\ifnum#1=1\relax\ mark\else\ marks\fi)}
+  \par
 }
 
 \endinput

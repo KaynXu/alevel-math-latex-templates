@@ -72,14 +72,48 @@ environment.
 
 ## Course Structure
 
-`\coursecontents` creates a two-column contents page from chapter and lesson
-entries. Compile twice after changing the book structure.
+`\coursecontents` creates a two-column bilingual Course Structure page from
+chapter and lesson entries. Compile twice after changing the book structure.
+
+## Past Paper questions
+
+Use the unboxed `pastpaper` environment for exam-style questions. Its body may
+break across pages, so it is suitable for a complete question and worked
+solution rather than a short decorative callout.
+
+```tex
+% Source: WMA11/01, January 2026, Q2, 6 marks.
+% Question database ID: 1234.
+\begin{pastpaper}[Adapted from WMA11, January 2026, Q2 | Simultaneous equations]
+Question text goes here.
+
+\readingcue{Identify the command word, key structure, and first step.}
+\markallocation{6}
+
+\begin{solution}
+Write a complete, mark-scheme-aware solution here.
+\end{solution}
+\end{pastpaper}
+```
+
+Keep the optional heading concise: source first, then the recurring question
+type. For every sourced or adapted question, retain the exact paper reference
+and question database ID in TeX comments. `\readingcue` should teach the
+student how to read the problem, while `\markallocation` prints the total mark
+value. With `answers=false`, the question, reading cue, and mark allocation
+remain visible while `solution` and `annotatedsolution` are removed.
+
+For bilingual revision books, write chapter, lesson, and subsection titles in
+English-first order, for example `Graphs and Transformations 图像与变换`.
+Explanations may remain primarily Chinese while official command words and
+mathematical vocabulary stay in English.
 
 ## Theme
 
-`themes/edexcel-standard.tex` loads automatically. To customize the palette,
-create another theme file with only the color roles you want to override and
-load it immediately after `\documentclass`.
+`themes/edexcel-standard.tex` loads automatically. `EdexcelBluePale` controls
+the Reading Cue background. To customize the palette, create another theme
+file with only the color roles you want to override and load it immediately
+after `\documentclass`.
 
 ## Compile
 

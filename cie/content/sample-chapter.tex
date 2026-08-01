@@ -1,4 +1,4 @@
-\begin{chapteropener}{Quadratics}
+\begin{chapteropener}[symbol={x^2}]{Quadratics 二次式}
   \begin{chapterobjectives}
     \item solve quadratic equations by factorisation;
     \item complete the square and identify a turning point;
@@ -7,7 +7,7 @@
   \end{chapterobjectives}
 \end{chapteropener}
 
-\section{Solving quadratic equations by factorisation}
+\section{Solving by Factorisation 因式分解法}
 
 A quadratic equation can be written in the form
 \[
@@ -17,13 +17,13 @@ A quadratic equation can be written in the form
 If the quadratic expression factors, the equation can be solved using the
 zero-product property.
 
-\subsection{The zero-product property}
+\subsection{The Zero-Product Property 零乘积性质}
 
 If \(pq=0\), then at least one of \(p\) and \(q\) must be zero. Therefore,
 once a quadratic has been factorised, each factor can be considered
 separately.
 
-\begin{explore}[Testing a conjecture]
+\begin{explore}[Testing a Conjecture 验证猜想]
 For each statement, decide whether it is always true, sometimes true or
 never true. Give examples or counterexamples to justify your decisions.
 
@@ -34,7 +34,7 @@ never true. Give examples or counterexamples to justify your decisions.
 \end{enumerate}
 \end{explore}
 
-\begin{example}[Solving by factorisation]
+\begin{example}[Solving by Factorisation 因式分解求解]
 Solve
 \[
   6x^2+5x-4=0.
@@ -62,11 +62,16 @@ Therefore,
 \end{solution}
 \end{example}
 
+\begin{exampattern}[Choose the shortest reliable method 选择最短可靠方法]
+Check for integer or rational factors first. If the expression does not
+factorise quickly, move to completing the square or the quadratic formula.
+\end{exampattern}
+
 The factorisation method is usually the quickest method when integer or
 rational factors are visible. If they are not, completing the square or the
 quadratic formula may be more efficient.
 
-\begin{exercise}
+\begin{exercise}[Factorisation drill 因式分解练习]
 Solve each equation.
 
 \begin{enumerate}
@@ -77,7 +82,7 @@ Solve each equation.
 \end{enumerate}
 \end{exercise}
 
-\section{Completing the square}
+\section{Completing the Square 配方法}
 
 Completing the square rewrites a quadratic expression in a form that makes
 its turning point visible:
@@ -88,7 +93,7 @@ its turning point visible:
   +c-\frac{b^2}{4}.
 \]
 
-\subsection{Completed-square form}
+\subsection{Completed-Square Form 配方形式}
 
 The expression
 \[
@@ -97,7 +102,7 @@ The expression
 has a turning point at \((h,k)\). The sign of \(a\) determines whether this
 point is a minimum or a maximum.
 
-\begin{example}[Finding a minimum value]
+\begin{example}[Finding a Minimum Value 求最小值]
 Write \(2x^2-12x+11\) in completed-square form and hence find its minimum
 value.
 
@@ -122,10 +127,42 @@ Since \(2(x-3)^2\geq 0\), the smallest possible value occurs when \(x=3\).
 \end{solution}
 \end{example}
 
-\begin{exercise}
+\begin{exercise}[Completed-square drill 配方练习]
 \begin{enumerate}
   \item Write \(x^2+8x+3\) in completed-square form.
   \item Write \(3x^2-18x+20\) in completed-square form.
   \item Find the maximum value of \(-2x^2+12x-5\).
 \end{enumerate}
 \end{exercise}
+
+\section{Past Paper Workshop 真题工坊}
+
+% Layout demonstrations only; these are not examination-board questions.
+\begin{pastpapers}
+  \begin{pastpaperitem}{SAMPLE P1}{1}
+  The equation
+  \[
+    x^2-2(k+1)x+k^2+1=0
+  \]
+  has equal roots. Find the value of \(k\), and state the repeated root.
+
+  \begin{solution}
+  Equal roots require discriminant zero:
+  \[
+    [-2(k+1)]^2-4(k^2+1)=0.
+  \]
+  Hence \(8k=0\), so \(k=0\). The equation becomes
+  \(x^2-2x+1=0\).
+
+  \finalanswer{\(k=0\), with repeated root \(x=1\).}
+  \end{solution}
+  \end{pastpaperitem}
+
+  \begin{pastpaperitem}{SAMPLE P1}{2}
+  The line \(y=mx+1\) is tangent to the curve
+  \[
+    y=x^2-3x+5.
+  \]
+  Find the possible values of \(m\).
+  \end{pastpaperitem}
+\end{pastpapers}
